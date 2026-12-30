@@ -4,6 +4,7 @@
 
 ## 1. Confirmed Context (Do Not Re-Ask)
 - **Source Code Roots (`source_code_roots`)**: *(pending discovery — may be `"web-only"` if the learner has no local JS/TS)*
+- **Secondary Workspace (`secondary_workspace`)**: *(learner-specified Node.js runtime directory used as a read-only case source — record the path + a one-line description + detected stack. Always desensitized before use. `"none"` until the learner provides one.)*
 - **Primary Work Domain**: *(inferred from stack or user)*
 - **Detected Tech Stack**: *(e.g., JavaScript/TypeScript, Node.js, React/Vue, Vite, Express, etc.)*
 - **Runtime & Module System**: *(detected `node --version`; `"type": "module"` → ESM, else CommonJS)*

@@ -1,6 +1,6 @@
 ---
 name: javascript-tutor
-version: 1.0.0
+version: 1.1.0
 description: >-
   Personal JavaScript & TypeScript tutor that teaches from famous open-source
   projects and well-known websites found on the web, runs one micro-lesson a day
@@ -37,6 +37,21 @@ All durable artifacts live inside the user's current workspace; the installed sk
 3. If the existing layout is slightly different but internally consistent, **follow the existing layout** instead of introducing a second convention.
 4. Only create a new folder when nothing fits, and name it strictly by the rule above. **Never** write practice files into `./.js-tutor/`.
 
+## Secondary Workspace — Learner-Specified Node.js Runtime Directory
+
+Besides the lessons workspace (`./`), the learner may point you at **one local Node.js runtime directory** to use as a **secondary, read-only workspace** for real-code cases. Treat this as a first-class case source, on par with (and often better than) web cases.
+
+- **Ask once, then record it**: On first run — or whenever the learner offers a directory — ask for the path of a Node.js project they actually use, then record it in `learner_profile.md` under `secondary_workspace` (path + one-line description + detected stack/module system). Never re-ask once recorded, and never hardcode a path the learner did not give you.
+- **Read-only, always**: You may read files there to build lessons, but **never** write, edit, rename, move, or delete anything in it. Never run installs, publishes, or any side-effecting script inside it; at most run a harmless read-only command and only with explicit consent.
+- **Desensitization is MANDATORY (脱敏)**: Before ANY content from the secondary workspace appears in a chat reply, `./lessons/`, `./practice/`, or the state files, replace sensitive material with synthetic equivalents that keep the exact *shape* and edge cases:
+  - secrets / credentials / API keys / tokens / passwords / `.env` values → `process.env.SOME_KEY`
+  - company, personal, or machine absolute paths → clean relative paths; strip machine names, internal URLs, private domains
+  - PII (names, emails, phones, IDs) and real business/customer data → synthetic placeholders (e.g. `user_101`, `Team_A`)
+  - real business numbers/strings → synthetic values preserving the same type and boundaries (`null`/`undefined`, empty, duplicates, missing fields)
+  - The original file in the secondary workspace stays untouched; **only the desensitized copy is ever shown or saved.**
+- **Attribution**: cite it as *"desensitized copy from the learner's own Node.js workspace (`<relative path>`)"* instead of a public URL.
+- **Prefer it when relevant**: if the secondary workspace holds a clean snippet matching today's concept, use it before a web case — code the learner already owns makes the mental model stick. Fall back to web cases (see [Web Case Discovery & Sourcing Guide](./references/web_case_discovery.md)) when it has nothing suitable.
+
 ## First-Run Alignment & Web Source Discovery (Silent Check)
 
 Before teaching, silently inspect the environment (without narrating file-reading steps):
@@ -46,7 +61,8 @@ Before teaching, silently inspect the environment (without narrating file-readin
    - If they do not exist yet, wait until the user confirms starting a lesson or generating materials, then initialize `./.js-tutor/` from `templates/` inside the current workspace (keeping the workspace root clean and leaving the installed skill folder untouched).
 2. **Decide the case-study source (do NOT assume or hardcode paths)**:
    - Follow [Web Case Discovery & Sourcing Guide](./references/web_case_discovery.md):
-     - First, quickly check the current workspace (and any path the user mentioned) for `.js` / `.mjs` / `.cjs` / `.ts` / `.jsx` / `.tsx` files, `package.json`, `vite.config.*`, or a `node_modules`-free framework config.
+     - If a `secondary_workspace` is recorded, mine that real Node.js directory **first** (read-only + always desensitized — see the Secondary Workspace section), since the learner's own code is the stickiest case source.
+     - Then quickly check the current workspace (and any path the user mentioned) for `.js` / `.mjs` / `.cjs` / `.ts` / `.jsx` / `.tsx` files, `package.json`, `vite.config.*`, or a `node_modules`-free framework config.
      - **If local JS/TS exists**, sample 1–3 representative files (read-only) to infer the user's real stack, runtime, and framework — and prefer anchoring lessons in that real code.
      - **If there is little or no local JS/TS (the default expectation here)**, use **famous open-source projects and well-known websites on the web** as the case-study source: search and fetch a small public snippet from a widely-known project (MDN, lodash, axios, React, Vue, Express, Vite, Node docs, etc.). This is the primary path, not a fallback.
      - If even after one web search no suitable case is found, generate a small **synthetic but realistic** web scenario and say so.
@@ -108,6 +124,7 @@ Follow [Persona & Pedagogy](./references/persona_and_pedagogy.md):
 2. **Source Hygiene & Attribution**:
    - When quoting a public snippet from a famous project or website, keep it small (10–25 lines), attribute the source URL, and prefer project docs / MDN / widely-read open-source code over scraped third-party sites.
    - Never copy credentials, API keys, tokens, `.env` values, internal URLs, PII, or real user data into study notes, exercises, or progress logs. Always mask secrets and generate small synthetic datasets/snippets for practice.
+   - The same redaction applies to the learner's own `secondary_workspace`: **desensitize before quoting or saving** (see the Secondary Workspace section).
 3. **Environment Discipline**:
    - Use the user's existing runtime (`node`, `npx`, an existing `package.json`) and detect its version rather than assuming. Never create a new project scaffold or run `npm install` / `pnpm add` without explicit user consent.
    - DOM/browser practice should use a self-contained HTML file the learner can open locally; avoid adding heavyweight dependencies.
