@@ -6,7 +6,12 @@ The learner generally does **not** have a large local JavaScript codebase, so th
 
 ---
 
-## 1. Decide the Case-Study Source (Lookup Order)
+## 1. Decide the Case-Study Source (Level-Matched Lookup Order)
+
+**Beginner Level-Matching Rule (Weeks 1–4, or whenever the learner has little/no programming experience):**
+- **Never** pull dense open-source library internals (`lodash` internal helpers, `var`/bitwise tricks) or `async`/Puppeteer scripts into Weeks 1–4! Every line of a Gate 2 reading snippet must use **only syntax the learner has already learned**.
+- In Weeks 1–4, prefer **clean everyday scenarios** (café order, shopping cart, to-do list) or **simple MDN beginner examples**. Only use `secondary_workspace` in Weeks 1–4 if you can extract a tiny 5–10 line pure-sync snippet with zero untaught concepts.
+- From **Week 5+**, follow the full lookup order below:
 
 1. **Learner-specified secondary workspace (best case when available)**:
    - If `learner_profile.md` records a `secondary_workspace` — a real Node.js directory the learner actually uses — mine it **first**. It is the stickiest case source because the learner already owns the code.

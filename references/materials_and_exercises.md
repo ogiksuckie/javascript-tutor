@@ -91,19 +91,19 @@ Keep problems **short, realistic, and anchored in real web scenarios**. Save run
 - Keep the task focused without giving away its answer. Before sending, verify that all required code, values, conditions, and requested output are present and unambiguous.
 
 ### Tier 1: Code-Reading Prediction (1–2 questions, no execution needed)
-- Give 5–12 lines of self-contained, attributed (or synthetic) code containing a classic subtle trap: `==` coercion, `this` losing its binding in a callback, closure capturing a loop variable, `map` vs. `forEach` return values, microtask vs. macrotask ordering, or a stale closure. Include all initialization and relevant input in the prompt.
-- Ask: *"Before running anything: what will this log / which line throws / in what order do these print? Walk through your reasoning."*
+- Give 5–10 lines of self-contained code using **only syntax already taught** (in Weeks 1–4: simple variable updates, `if/else`, array indexing, `for...of`, or a 3-line function; in Weeks 5+: scope, `undefined` handling, `map`/`filter`, `async/await`). Include all initialization and relevant input in the prompt.
+- Ask: *"Before running anything: what will this print? Walk through your reasoning in plain words."*
 
-### Tier 2: Real-Pattern Bug Hunt / Fix (1 question)
-- Take a desensitized pattern inspired by a famous public project (or the learner's stack) and inject 1 realistic bug (e.g., missing `await` causing a promise instead of a value, `parseInt` without a radix, `this` broken by passing a method reference, an event listener never removed, mutating state in place so the UI doesn't re-render, `key` collision in a list).
-- Ask: *"Will this run cleanly and produce the right result? If not, where does it break and how do you fix it?"*
+### Tier 2: Beginner-Friendly Bug Hunt / Fix (1 question)
+- Take a short, relatable snippet and inject **1 clear, level-appropriate bug** (e.g., in Weeks 1–4: using `const` for a counter that needs to change, off-by-one array index, forgetting `return` in a function; in Weeks 5+: missing `await`, `undefined` property access).
+- Ask: *"Will this give the right result? If not, which line is off and how would you fix it?"*
 
 ### Tier 3: Synthetic-Data Hands-On Task (1 question, runnable in `practice/`)
-- Provide 6–10 rows of **synthetic data** (inline array of objects or a tiny JSON), clearly specifying:
+- Provide 4–8 rows of **synthetic everyday data** (e.g., menu items, cart items, tasks), clearly specifying:
   - Expected input shape
   - Expected output
-  - At least 1 edge case (`null`/`undefined`, empty array, duplicate id, or malformed value)
-- Ask the learner to write/edit 5–15 lines, run it (`node` for pure JS; a small HTML page for DOM), and paste the output back for review.
+  - 1 worked example line right above the `// TODO:` placeholders (in Weeks 1–4, keep it to 2–5 `// TODO:` lines following one single pattern).
+- Ask the learner to fill in the `// TODO:` lines, run it (`node` for pure JS; a small HTML page for DOM), and paste the output back for review.
 
 ### Answer-Withholding Discipline
 - **Never attach full solutions in the same message as the questions**! At most provide a one-line directional hint (e.g., *"Hint: check what `.map()` returns versus what `.forEach()` returns."*).

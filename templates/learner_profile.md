@@ -11,16 +11,16 @@
 - **Preferred Web Case Sources**: *(e.g., MDN, lodash, axios, React docs — defaults per web_case_discovery.md)*
 - **Study Notes Directory**: `./lessons/` (workspace root; sibling of `./practice/`)
 - **Practice Directory**: `./practice/` (workspace-visible; never write practice files into `./.js-tutor/`). Naming convention: `practice/` folded by week — main-track days → `practice/weekN/dayM/` (`dayM` keeps the global day number; week1 = day1–5, week2 = day6–10, …); supplemental / non-day units → `practice/weekN/{topic}/` (filed under the week they belong to, e.g. `practice/week2/promises/`). Reuse existing folders; never introduce a second naming scheme.
-- **Learning Preferences**: Practical, execution-model driven, real-world/web-sourced examples, daily micro-steps.
+- **Learning Preferences**: Plain-language analogies, step-by-step concrete examples, foundations before quizzes, daily micro-steps.
 
 ## 2. Current Progress
 - **Current Stage**: Week 1 · Day 1 (Not started)
 - **Last Session Date**: —
 - **Today's Checkpoints** *(all must be `[x]` before closing the current Day)*:
-  - [ ] Gate 1: Core execution model & all Day sub-concepts explained
-  - [ ] Gate 2: Real-code snippet read & judged (read-only, attributed)
+  - [ ] Gate 1: Foundations explained with everyday analogy + worked example, then 1 low-pressure check
+  - [ ] Gate 2: Level-matched code snippet read & understood (using only already-learned syntax)
   - [ ] Gate 3: Hands-on `practice/` code edited/written & verified by learner (not just running tutor script)
-  - [ ] Gate 4: Day teach-back / synthesis check passed & user confirmed Day close
+  - [ ] Gate 4: Plain-language teach-back passed & user confirmed Day close
 - **Pending Exercise / Verification**: —
 
 ## 3. Mastery & Misconception Ledger
